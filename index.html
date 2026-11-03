@@ -252,6 +252,13 @@ footer .ver{margin-top:20px;color:#B9AC92;font-size:20px}
     <article class="tech"><div class="ico">🎤</div><h3>⑤ 簡報筆模式</h3><p class="when">適合：要拿網頁上台演講、說明會</p><p>按方向鍵、空白鍵或簡報遙控筆，網頁一站一站平滑捲動，到了亮點區會自動依序點開。滑鼠一動就回到自由捲動。同一個網頁，既是官網也是簡報。</p><p class="nums">每次捲動 <b>0.6～1.6</b> 秒</p></article>
     <article class="tech"><div class="ico">🗂️</div><h3>⑥ 內容和版面分開</h3><p class="when">適合：要做很多個產品版本</p><p>數字、亮點文字、時間軸全部放在一份資料裡，畫面依資料自動長出來。換產品時只換資料和素材，程式幾乎不用動。</p><p class="nums">Roadster 整站程式只有 <b>6</b> 個小檔、不到 <b>17KB</b></p></article>
     <article class="tech"><div class="ico">🌊</div><h3>⑦ 粒子波浪背景</h3><p class="when">適合：科技感、品牌開場背景</p><p>一大片光點排成網格，用兩組波浪疊加讓它起伏，鏡頭慢慢跟著滑鼠轉。這一頁最上面的金色波浪就是用這招做的，不需要任何套件。</p><p class="nums"><b>2,500</b> 顆粒子、每幀鏡頭跟上 <b>5%</b></p></article>
+    <article class="tech"><div class="ico">🖼️</div><h3>⑧ 捲動縮框開場</h3><p class="when">適合：品牌首頁第一屏</p><p>第一屏是滿版影片，往下捲時影片慢慢縮成比螢幕小一圈的圓角卡片，再進到內容。動畫跟捲軸慢半拍，有阻尼感；手機縮得比較少。</p><p class="nums">縮到 <b>≥0.94</b> 倍、圓角 <b>18</b>px、捲 <b>1.55</b> 個螢幕高縮完</p></article>
+    <article class="tech"><div class="ico">🎰</div><h3>⑨ 滾輪數字（純 CSS）</h3><p class="when">適合：成績、客戶數、年資</p><p>每一位數字是一條 0–9 的直立滾輪，進畫面時從 0 滾到目標，像里程表。不用寫數字動畫程式，只靠 CSS 位移，一位接一位依序啟動；沒動畫時直接顯示終值。</p><p class="nums"><b>1</b> 秒、位與位間隔 <b>45</b>ms、數字與數字間隔 <b>70</b>ms</p></article>
+    <article class="tech"><div class="ico">🎡</div><h3>⑩ 純 CSS 跑馬燈</h3><p class="when">適合：合作品牌、媒體報導</p><p>把一排 Logo 複製兩份接在一起，整排慢慢往左滑一半寬就接回原點，看起來永遠不斷。進畫面才開始跑，滑鼠移上去暫停，Logo 圖片快捲到才載入。</p><p class="nums">一圈 <b>18</b> 秒、圖片提前 <b>320</b>px 載入</p></article>
+    <article class="tech"><div class="ico">✍️</div><h3>⑪ 文字升起</h3><p class="when">適合：標題、段落進場</p><p>文字一開始被裁成看不見、位置偏下，進畫面後往上升起並顯現，同一批文字一句接一句延遲出現。注意：觀察進畫面的門檻要設 0，不然被裁光的文字永遠不會出現。</p><p class="nums">位移 <b>28</b>px、<b>0.9</b> 秒、每句間隔 <b>120</b>ms</p></article>
+    <article class="tech"><div class="ico">🎭</div><h3>⑫ 頁面簾幕轉場</h3><p class="when">適合：多頁網站切頁</p><p>切頁時一塊品牌色的簾幕從下往上蓋住畫面，新頁面準備好後再往上離開。快速連點也不會打架。偏好減少動態的使用者直接換頁。</p><p class="nums">蓋上 <b>460</b>ms、離開 <b>500</b>ms</p></article>
+    <article class="tech"><div class="ico">📷</div><h3>⑬ 取景器開場</h3><p class="when">適合：攝影、影像、設計類品牌</p><p>開場 2～3 秒：取景框淡入、對焦框縮緊、標誌從模糊變清楚、準心鎖定放大淡出、快門閃一下、品牌色簾幕升起。全部是純 CSS。這是原站自己的品牌意象，換成你的產品要換成自己的隱喻。</p><p class="nums">整段約 <b>2～3</b> 秒、可跳過</p></article>
+    <article class="tech"><div class="ico">🧩</div><h3>⑭ 圖片清單防跳版</h3><p class="when">適合：圖很多的作品集</p><p>事先把每張圖的主色、寬高、有哪幾種寬度記成一份清單。圖還沒載入時先用主色佔位，不會整頁往下跳；手機只下載小尺寸那一份。</p><p class="nums">原站一頁 <b>64</b> 張圖</p></article>
   </div>
 
   <h3 style="font-family:var(--serif);font-size:32px;margin-top:56px">動手試試看</h3>
@@ -382,12 +389,20 @@ rea export-web-scripts W/capture.json W/scripts     # scripts 必須是不存在
         <li><b>簡報筆模式</b>：監聽 PageDown／PageUp／方向鍵／空白鍵，依各區塊頂端座標算停點，以 cubic in-out 平滑捲動（600～1600ms）；在亮點區先依序開亮點，滑鼠移動超過 8px 回到自由模式。</li>
         <li><b>內容資料分離</b>：規格、亮點、時間軸放在一個資料物件，畫面由資料渲染。</li>
         <li><b>粒子波浪</b>：50×50 網格、間距 100，高度 <code>sin((ix+t)*0.3)*50+sin((iz+t)*0.5)*50</code>，每幀 t+=0.1，鏡頭每幀追滑鼠 5%。</li>
+        <li><b>縮框開場（taroil.studio）</b>：影片層 <code>transform:scale(sx,sy)</code>＋<code>border-radius</code>，sx=max((寬-2×inset)/寬,.94)，inset 10（手機 14）、圓角 18（手機 22），捲 <code>innerHeight*1.55</code> 走完，緩動 sine.inOut，捲動追蹤慢半拍（GSAP 的 scrub .45，或每幀 cur+=(目標-cur)*.18）；影片 <code>preload="none"</code>＋poster，蓋層 <code>border-radius:inherit</code>。</li>
+        <li><b>滾輪數字</b>：每位數字 = <code>.stat-digit{height:1em;overflow:hidden}</code> 裡一條 30 格滾輪（0–9 三輪），預設 <code>translateY(calc(var(--end)*-1em))</code>，<code>--end=20+數字</code>；進畫面（threshold .25）先 <code>data-motion=ready</code>（歸零）、兩個 frame 後 <code>running</code>，加 <code>transition:transform 1s cubic-bezier(.16,1,.3,1)</code>，延遲 <code>--stat*70ms+--pos*45ms</code>；另放 sr-only 文字給螢幕閱讀器；reduced-motion 維持終值。</li>
+        <li><b>跑馬燈</b>：內容複製兩份、<code>width:max-content</code>，<code>animation:18s linear infinite paused</code> 到 <code>translateX(-50%)</code>；進畫面加 class 改 running，hover 暫停，reduced-motion 關閉。</li>
+        <li><b>文字升起</b>：初始 <code>opacity:0;clip-path:inset(0 0 100%);transform:translateY(28px)</code>，進畫面加 .in；<b>IntersectionObserver 會把自己的 clip-path 算進面積，被裁光時 ratio=0，門檻必須設 0</b>（並用 rootMargin 控制觸發位置）。</li>
+        <li><b>簾幕轉場</b>：Web Animations API，蓋上 <code>translateY(100%→0)</code> 460ms、離開 <code>0→-100%</code> 500ms，<code>cubic-bezier(.645,.045,.355,1)</code>，用遞增 token 擋快速連點。</li>
+        <li><b>取景器開場</b>：純 CSS keyframes 依序播取景框、對焦（1.1→1 倍、logo blur 22px→0）、鎖定脈衝（.55→3.8 倍淡出）、快門閃（透明度 0→.16→0）、簾幕升起；sessionStorage 記只看一次，可跳過，reduced-motion 不播。</li>
+        <li><b>圖片清單</b>：<code>{路徑:{c:主色,w,h,v:[寬度…]}}</code>，用 w/h 設 aspect-ratio、主色當底、v 組 srcset，並加 loading="lazy" decoding="async"。</li>
       </ul>
 
       <h3>拆解紀錄</h3>
       <ul>
         <li>2026-10-26 粒子波浪特效頁（three.js 範例）：50×50 粒子、兩組正弦疊加。</li>
         <li>2026-10-26 Roadster 捲動敘事頁：6 支手寫 JS、無套件；開場 8 秒 24fps 影片 192 格全關鍵格；亮點雷射、數字跳動、簡報筆模式。</li>
+        <li>2026-11-03 taroil.studio（台中設計工作室，Nuxt＋GSAP）：新增招式 ⑧～⑭；招 ⑧～⑪ 已做成測試頁實測，⑫～⑭ 只讀程式與樣式。完整技能：web-showcase-motion。</li>
       </ul>
     </div>
   </details>
