@@ -398,6 +398,8 @@ rea export-web-scripts W/capture.json W/scripts     # scripts 必須是不存在
         <li><b>簾幕轉場</b>：Web Animations API，蓋上 <code>translateY(100%→0)</code> 460ms、離開 <code>0→-100%</code> 500ms，<code>cubic-bezier(.645,.045,.355,1)</code>，用遞增 token 擋快速連點。</li>
         <li><b>取景器開場</b>：純 CSS keyframes 依序播取景框、對焦（1.1→1 倍、logo blur 22px→0）、鎖定脈衝（.55→3.8 倍淡出）、快門閃（透明度 0→.16→0）、簾幕升起；sessionStorage 記只看一次，可跳過，reduced-motion 不播。</li>
         <li><b>圖片清單</b>：<code>{路徑:{c:主色,w,h,v:[寬度…]}}</code>，用 w/h 設 aspect-ratio、主色當底、v 組 srcset，並加 loading="lazy" decoding="async"。</li>
+        <li><b>活動行事曆（⑮）</b>：資料就是場次清單 <code>[{date:'YYYY-MM-DD',title,url}]</code>，不另外維護月曆。以 <code>new Date(y,m,1).getDay()</code> 算第一天前面空幾格、<code>new Date(y,m+1,0).getDate()</code> 算當月天數，7 欄 grid；有活動的日子加底色＋底部 5px 小點，今天另外加外框；‹ › 按鈕改月份（月份加減要處理跨年）。點日期（不要只做 hover，手機沒有 hover）在下方顯示活動名稱與「去報名」連結；同一天多場全部列出。活動列表同時分「全部／報名中／已結束」，已結束的按鈕改「查看回顧」。</li>
+        <li><b>篩選記在網址＋熱門標籤（⑯）</b>：標籤不手排，程式數每個標籤出現幾次，由多到少取前 12 名、單一標籤最長 15 字。點標籤用 <code>history.replaceState</code> 把 <code>#tag=名稱</code>（或 <code>?tag=</code>）寫進網址，載入與 <code>hashchange</code> 時讀回來還原篩選，所以轉傳連結就是同一個結果。分享鈕：先試 <code>navigator.share</code>（要判斷 <code>canShare</code>，使用者取消的 AbortError 不要當錯誤），不支援就 <code>navigator.clipboard.writeText</code> 複製並顯示「連結已複製」。</li>
       </ul>
 
       <h3>拆解紀錄</h3>
@@ -405,6 +407,7 @@ rea export-web-scripts W/capture.json W/scripts     # scripts 必須是不存在
         <li>2026-10-26 粒子波浪特效頁（three.js 範例）：50×50 粒子、兩組正弦疊加。</li>
         <li>2026-10-26 Roadster 捲動敘事頁：6 支手寫 JS、無套件；開場 8 秒 24fps 影片 192 格全關鍵格；亮點雷射、數字跳動、簡報筆模式。</li>
         <li>2026-11-03 taroil.studio（台中設計工作室，Nuxt＋GSAP）：新增招式 ⑧～⑭；招 ⑧～⑪ 已做成測試頁實測，⑫～⑭ 只讀程式與樣式。完整技能：web-showcase-motion。</li>
+        <li>2026-11-16 khcda.org（高雄市職能發展協會，React＋Firebase，REA 拆解）：新增招式 ⑮ 活動行事曆、⑯ 篩選記在網址＋熱門標籤。原站「AI 找講師」金鑰是範本字、實際從未成功，不收；講師個資整包放在前端程式，不學。</li>
       </ul>
     </div>
   </details>
