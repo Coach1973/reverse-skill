@@ -261,6 +261,7 @@ footer .ver{margin-top:20px;color:#B9AC92;font-size:20px}
     <article class="tech"><div class="ico">🧩</div><h3>⑭ 圖片清單防跳版</h3><p class="when">適合：圖很多的作品集</p><p>事先把每張圖的主色、寬高、有哪幾種寬度記成一份清單。圖還沒載入時先用主色佔位，不會整頁往下跳；手機只下載小尺寸那一份。</p><p class="nums">原站一頁 <b>64</b> 張圖</p></article>
     <article class="tech"><div class="ico">📅</div><h3>⑮ 活動行事曆</h3><p class="when">適合：活動多的協會、講師、課程頁</p><p>活動列表旁邊放一個月曆，按 ‹ › 切換月份，有活動的日子塗底色、下方打小點，今天另外框起來。點日期就跳出活動名稱和「去報名」。原站只有滑鼠停留才看得到活動名，手機看不到；我們改成用點的，手機也能用。資料直接用場次清單（日期、名稱、報名網址），不用另外維護一份月曆。</p><p class="nums">一個月最多 <b>6</b> 列 × <b>7</b> 天、活動列表同時分「全部／報名中／已結束」</p></article>
     <article class="tech"><div class="ico">🔗</div><h3>⑯ 篩選記在網址＋熱門標籤自動長出</h3><p class="when">適合：講師名錄、作品集、課程目錄</p><p>分類標籤不用手排：程式數一數每個標籤有幾筆，多的排前面，只取前幾名。點了哪一類就寫進網址（例如 <b>?tag=AI</b>），轉傳給別人打開就是同一個篩選結果。旁邊放「分享」鈕：手機叫出系統分享選單，電腦就直接複製連結。</p><p class="nums">原站標籤取前 <b>12</b> 名、每個標籤最長 <b>15</b> 字</p></article>
+    <article class="tech"><div class="ico">💬</div><h3>⑰ AI 客服（一行掛上、只讀這個網頁自己的內容）</h3><p class="when">適合：人才名錄、課程、協會、個人品牌網頁</p><p>右下（或左下）一顆圓鈕加提示泡泡，點開是對話窗。AI 只回答「裝在哪個網頁就讀哪個網頁」的內容，不會亂編；答不出來時出現「找真人」按鈕（LINE）。後台會記到訪人數、熱門問題、人氣排行、搜尋詞和訪客足跡。</p><p class="nums">掛法只要 <b>1</b> 行 script；限流每個訪客每小時 <b>15</b> 則、全站每小時 <b>120</b> 則</p></article>
   </div>
 
   <h3 style="font-family:var(--serif);font-size:32px;margin-top:56px">動手試試看</h3>
@@ -400,6 +401,7 @@ rea export-web-scripts W/capture.json W/scripts     # scripts 必須是不存在
         <li><b>圖片清單</b>：<code>{路徑:{c:主色,w,h,v:[寬度…]}}</code>，用 w/h 設 aspect-ratio、主色當底、v 組 srcset，並加 loading="lazy" decoding="async"。</li>
         <li><b>活動行事曆（⑮）</b>：資料就是場次清單 <code>[{date:'YYYY-MM-DD',title,url}]</code>，不另外維護月曆。以 <code>new Date(y,m,1).getDay()</code> 算第一天前面空幾格、<code>new Date(y,m+1,0).getDate()</code> 算當月天數，7 欄 grid；有活動的日子加底色＋底部 5px 小點，今天另外加外框；‹ › 按鈕改月份（月份加減要處理跨年）。點日期（不要只做 hover，手機沒有 hover）在下方顯示活動名稱與「去報名」連結；同一天多場全部列出。活動列表同時分「全部／報名中／已結束」，已結束的按鈕改「查看回顧」。</li>
         <li><b>篩選記在網址＋熱門標籤（⑯）</b>：標籤不手排，程式數每個標籤出現幾次，由多到少取前 12 名、單一標籤最長 15 字。點標籤用 <code>history.replaceState</code> 把 <code>#tag=名稱</code>（或 <code>?tag=</code>）寫進網址，載入與 <code>hashchange</code> 時讀回來還原篩選，所以轉傳連結就是同一個結果。分享鈕：先試 <code>navigator.share</code>（要判斷 <code>canShare</code>，使用者取消的 AbortError 不要當錯誤），不支援就 <code>navigator.clipboard.writeText</code> 複製並顯示「連結已複製」。</li>
+        <li><b>AI 客服（⑰）</b>：前端是一支 <code>concierge.js</code>，網頁只放一行 <code>&lt;script async src="https://event.bymyway.com/static/concierge.js" data-site="站名"&gt;&lt;/script&gt;</code>（<code>data-side="left"</code> 改放左下）。右下圓鈕＋提示泡泡＋對話窗；問答送 <code>/api/concierge/&lt;站名&gt;/chat</code>，後端用 MiniMax 模型，知識來源是該站設定檔（<code>concierge_sites/&lt;站名&gt;.json</code>）指到的網頁自己的內容，所以改網頁客服自動更新。答不出來顯示「找真人」鈕連到 LINE。到訪、點擊、搜尋、對話都送 <code>/track</code>（sendBeacon，匿名編號），後台 <code>/concierge/admin?site=站名</code> 看人數與熱門問題；對話窗內要放「對話內容會匿名記錄」告知。限流：每 IP 每小時 15 則、全站每小時 120 則（模型額度共用）。改前端 js 要同時把頁面 script 的網址加 <code>?v=新版本號</code>（瀏覽器快取約 4 小時）。<b>需要大樹後端先新增這個站的設定檔才能用，AI 不能自己憑空掛</b>。</li>
       </ul>
 
       <h3>拆解紀錄</h3>
@@ -408,6 +410,7 @@ rea export-web-scripts W/capture.json W/scripts     # scripts 必須是不存在
         <li>2026-10-26 Roadster 捲動敘事頁：6 支手寫 JS、無套件；開場 8 秒 24fps 影片 192 格全關鍵格；亮點雷射、數字跳動、簡報筆模式。</li>
         <li>2026-11-03 taroil.studio（台中設計工作室，Nuxt＋GSAP）：新增招式 ⑧～⑭；招 ⑧～⑪ 已做成測試頁實測，⑫～⑭ 只讀程式與樣式。完整技能：web-showcase-motion。</li>
         <li>2026-11-16 khcda.org（高雄市職能發展協會，React＋Firebase，REA 拆解）：新增招式 ⑮ 活動行事曆、⑯ 篩選記在網址＋熱門標籤。原站「AI 找講師」金鑰是範本字、實際從未成功，不收；講師個資整包放在前端程式，不學。</li>
+        <li>2026-11-17 AI 客服（⑰）：拆自朋友的客服外掛（平台端大腦拆不到，只學前端形式），改成大樹自製、讀自己網頁、自己留統計；已掛在人才軍火庫、榮樹下、大樹教育官網。</li>
       </ul>
     </div>
   </details>
