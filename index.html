@@ -97,6 +97,9 @@ mark{background:var(--sun-2);color:var(--ink);padding:1px 6px;border-radius:6px;
 .hot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:0;background:var(--sun-2);cursor:pointer;box-shadow:0 0 14px var(--sun)}
 .hot::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--sun-2);animation:breathe 2.2s ease-out infinite}
 .hot.on{background:#fff}
+/* particle field demo */
+#pf{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pf-tip{position:absolute;left:18px;bottom:14px;font:700 18px var(--sans);color:rgba(255,241,201,.85);pointer-events:none}
 @keyframes breathe{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
 .laser{position:absolute;height:2px;margin-top:-1px;background:linear-gradient(90deg,#fff,var(--sun));box-shadow:0 0 10px var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
 .laser.on{transform:scaleX(1)}
@@ -286,6 +289,12 @@ footer .ver{margin-top:20px;color:#B9AC92;font-size:20px}
     <article class="tech"><div class="ico">🧷</div><h3>㊴ 找不到頁面自動變導覽頁</h3><p class="when">適合：改過版、網址換過、舊連結還在外面流傳的網站</p><p>偵測到「找不到內容」的頁面時，標題自動改成「這一頁已經更新或移除」，列出 5～6 個最重要的入口大按鈕（回首頁、最新內容、聯絡我們…），並告訴搜尋引擎不要收錄這一頁。舊連結不會變成死路，訪客還是留得下來。</p><p class="nums">入口 <b>5～6</b> 個、加上 <b>noindex,follow</b></p></article>
     <article class="tech"><div class="ico">📚</div><h3>㊵ 長說明自動收合（重要的先看，其他收進「更多說明」）</h3><p class="when">適合：分類頁、說明很長的課程頁或協會章程頁</p><p>程式照標題把內容切成一段一段：重要的段落（標題含有指定關鍵字）照常顯示，其他段落收進最下面的「更多說明」，每段變成一個可以點開的標題；列表或商品先放、說明放後面。用瀏覽器原生的展開元件，不用寫開合程式，鍵盤也能操作。</p><p class="nums">原生 <b>&lt;details&gt;／&lt;summary&gt;</b>、<b>0</b> 行開合程式</p></article>
     <article class="tech"><div class="ico">🧱</div><h3>㊶ 頁尾網站地圖從選單自動長出</h3><p class="when">適合：選單常改、頁數多的網站（協會、課程總站）</p><p>頁尾的網站地圖直接讀上方選單長出來：每個主選單一欄、子選單列在下面，再加一欄「快速連結」，旁邊放社群圖示、地址電話和一顆大按鈕。上方選單改了，頁尾自動跟上，不用改兩個地方。</p><p class="nums">選單只維護 <b>1</b> 份、社群圖示用內嵌 SVG（吃文字顏色）</p></article>
+    <article class="tech"><div class="ico">✨</div><h3>㊷ 游標推開的粒子場（拆自 antigravity.google）</h3><p class="when">適合：品牌首屏、AI／科技類課程頁、想讓人一進來就想伸手碰的頁面</p><p>滿畫面幾千顆小短棒，每一根都朝著「圓環中心」指向。有一圈會發亮的環跟著游標慢慢走，環到哪，那一帶的短棒就變大、變亮、被推開一點；沒有游標時，環自己在畫面上飄。顏色是三個顏色依雜訊漸變，不是整片同色，所以看起來像活的。</p><p class="nums">約 <b>2000～4000</b> 顆、環追游標每格走 <b>2%</b>、手機與慢網路自動降到 <b>110</b> 顆以下</p></article>
+    <article class="tech"><div class="ico">🫧</div><h3>㊸ 粒子變形成圖案（滑過去才換圖）</h3><p class="when">適合：服務清單、角色／產品切換、一排圖示輪流登場</p><p>同一批粒子，不換零件，只換「要排成什麼樣子」：每張圖先轉成一組座標，滑到哪個項目，粒子就飛過去排成那張圖；滑開再散回去。背後是一份圖片清單，換圖只改清單。重特效等瀏覽器閒下來、而且使用者剛好沒在捲動時才開始建，頁面不會卡。</p><p class="nums">圖片清單 <b>1</b> 份、依序錯開啟動（每個延 <b>120</b> 毫秒）</p></article>
+    <article class="tech"><div class="ico">⌨️</div><h3>㊹ 逐字打字＋會跟著跑的閃爍游標</h3><p class="when">適合：首屏標題、金句、AI 對話感的開場</p><p>標題切成一個一個字，每 0.05 秒亮一個字；一條閃爍的游標跟在最新那個字後面。重點在「先把每個字的位置量好存起來」，打字時只改游標的位置，不再重新排版，所以不抖。視窗改大小會重量一次；可以設定打完後游標要不要留著。</p><p class="nums">每字間隔 <b>0.05</b> 秒、游標離字尾 <b>10</b> 像素</p></article>
+    <article class="tech"><div class="ico">🎯</div><h3>㊺ 圓形跟隨游標（只在有滑鼠的裝置出現）</h3><p class="when">適合：作品展示區、影片區、想讓某一塊「有手感」</p><p>滑鼠進到指定區塊，原本的箭頭消失，換成一個圓圈慢半拍跟著走；進場時彈出來，離場縮回去。手機、平板（用手指的裝置）完全不啟用，不會多一顆莫名其妙的圓點。圓圈也會跟著頁面捲動一起修正位置，不會落在後面。</p><p class="nums">進場 <b>0.3</b> 秒彈出、跟隨延遲 <b>0.35</b> 秒、離開區塊 <b>50</b> 像素才收</p></article>
+    <article class="tech"><div class="ico">🧭</div><h3>㊻ 同頁連結平滑捲到定位（自動扣掉固定表頭）</h3><p class="when">適合：單頁式網站、課程長頁、選單點下去要往下跳的頁面</p><p>點到「同一頁的 # 連結」就平滑捲過去，並且扣掉固定在最上面的選單高度，標題不會被蓋住。使用者在系統設定開了「減少動畫」就直接跳過去、不捲動；按住 Ctrl／Cmd 或另開分頁的連結不攔。從別人傳來的長網址（結尾有 #）進來，一載入就先跳到位置，再校正一次。</p><p class="nums">預設扣掉表頭 <b>80</b> 像素、載入後 <b>150</b> 毫秒再校正 <b>1</b> 次</p></article>
+    <article class="tech"><div class="ico">🔋</div><h3>㊼ 重特效會自己休息（看不到就停、手機降規格）</h3><p class="when">適合：任何用了粒子、3D、影片背景的頁面（手機版最重要）</p><p>看不到就停：畫面外 100 像素以外、分頁被切走、選單或對話框打開時，動畫整個暫停。手機（寬度 768 以下）、慢網路、省流量模式，改成隔一幀才畫一次。使用者設了「減少動畫」，粒子數上限降到 110 顆。每一幀還會看自己花了多久，太久就讓出時間給別的工作。這一招比特效本身更值錢：沒有它，頁面在手機上會燙手、發熱、掉電。</p><p class="nums">看不到 <b>0</b> 成本、手機 <b>30</b> 張／秒、粒子上限 <b>110</b></p></article>
   </div>
 
   <h3 style="font-family:var(--serif);font-size:32px;margin-top:56px">動手試試看</h3>
@@ -313,6 +322,10 @@ footer .ver{margin-top:20px;color:#B9AC92;font-size:20px}
       </div></div>
       <div class="cap"><h3>③ 數字跳動</h3><button id="countBtn">播放</button></div>
     </div>
+    <div class="demo">
+      <div class="screen" id="pfBox"><canvas id="pf"></canvas><span class="pf-tip">把滑鼠（或手指）移進來</span></div>
+      <div class="cap"><h3>㊷ 游標推開的粒子場</h3><p>環會慢慢追著你，環邊的短棒變大、被推開</p></div>
+    </div>
   </div>
 </div></section>
 
@@ -328,6 +341,7 @@ footer .ver{margin-top:20px;color:#B9AC92;font-size:20px}
     <div class="lesson"><div class="ico">🚫</div><h3>只學做法，不搬東西</h3><p>別人的文字、圖片、影片、商標、品牌名一律不用。拆解報告裡的截圖只當內部參考，不放進你要公開的網頁。</p></div>
     <div class="lesson"><div class="ico">🔒</div><h3>抓下來的程式只看不跑</h3><p>從別人網站抓下來的程式當成「資料」來讀，不在自己的環境裡執行。重做時一律自己重寫。</p></div>
     <div class="lesson"><div class="ico">📱</div><h3>捲動特效要顧手機</h3><p>捲軸控制影片在手機上也要順。影片控制在 5～8 秒、寬 1920 以內，每格完整畫面；同一頁有很多影片時，沒播到的先不要載入，不然手機會很慢。</p></div>
+    <div class="lesson"><div class="ico">🔋</div><h3>特效越炫，越要會休息</h3><p>antigravity.google 滿版粒子那麼重，卻不燙手，是因為它「看不到就停、手機隔幀畫、使用者要求少動就降到最小」。我們做的特效頁，每一個重特效都要附這三道保險，不然手機上是災難。</p></div>
     <div class="lesson"><div class="ico">⬜</div><h3>不捲也要看得到內容</h3><p>捲動控制的效果，最開始的畫面就要有標題和主圖；數字、時間軸也要有預設值。不能出現「沒捲到就一片空白」的區塊。</p></div>
     <div class="lesson"><div class="ico">🧱</div><h3>拆不到的要老實說</h3><p>後端、資料庫、會員登入、金流這些在別人的伺服器上，網頁拆不到。需要的話，改用我們自己的方式補上，並且先講清楚。</p></div>
     <div class="lesson"><div class="ico">💻</div><h3>網頁版和你的 Mac 分工</h3><p>公開網頁的拆解與重做，TAVA 網頁版都能做。要登入才看得到的頁面、桌面程式、手機 App，請在你自己的電腦上做。</p></div>
@@ -452,6 +466,12 @@ rea export-web-scripts W/capture.json W/scripts     # scripts 必須是不存在
         <li><b>找不到頁面自動變導覽頁（㊴）</b>：<code>const c=document.querySelector('main')||document.getElementById('content');const h=c.querySelector('h1'),p=c.querySelector('p');const nf=(p&amp;&amp;/此商品不存在|找不到|not found/i.test(p.textContent)&amp;&amp;c.children.length&lt;5)||(h&amp;&amp;/404/.test(h.textContent));</code> 成立後：<code>document.title='這一頁已更新｜'+站名</code>；<code>const m=document.createElement('meta');m.name='robots';m.content='noindex,follow';document.head.appendChild(m)</code>；入口清單 <code>L=[[網址,文字],…]</code> 轉成卡片（<code>display:grid;gap:10px</code>，每張 <code>border-radius:12px;padding:12px 16px;font-weight:700</code>）。加一個 <code>c.__nf=1</code> 旗標防止跑兩次。GitHub Pages：根目錄放 <code>404.html</code> 就會自動用；Netlify 一樣放 404.html。</li>
         <li><b>長說明自動收合（重要的先看，其他收進「更多說明」）（㊵）</b>：<code>const secs=[],pre=[];let cur=null;[...box.children].forEach(k=&gt;{if(k.tagName==='H2'){cur={h:k,els:[]};secs.push(cur)}else if(cur)cur.els.push(k);else pre.push(k)})</code>；<code>const hid=secs.filter(s=&gt;!KEEP.test(s.h.textContent))</code>；每段 <code>const d=document.createElement('details');const sm=document.createElement('summary');sm.appendChild(s.h);d.append(sm);const b=document.createElement('div');s.els.forEach(e=&gt;b.appendChild(e));d.append(b)</code>（appendChild 是「搬」，不是複製，所以原本位置會自動空出來）。CSS：<code>summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:'＋';float:right}details[open] summary::after{content:'－'}</code>。搜尋引擎照樣讀得到收起來的文字。</li>
         <li><b>頁尾網站地圖從選單自動長出（㊶）</b>：<code>const cols=[...document.querySelectorAll('#menu .nav&gt;li')].map(li=&gt;{const a=li.querySelector(':scope&gt;a');if(!a)return'';const subs=[...li.querySelectorAll('.dropdown-menu a')].map(s=&gt;`&lt;a href="${s.getAttribute('href')}"&gt;${s.textContent.trim()}&lt;/a&gt;`).join('');return `&lt;div class="fcol"&gt;&lt;a class="fch" href="${a.getAttribute('href')}"&gt;${a.textContent.trim()}&lt;/a&gt;${subs}&lt;/div&gt;`}).join('')</code>（文字用 textContent 取出再放回，若選單文字可能含特殊符號，改用 createElement＋textContent 組，避免 HTML 注入）。CSS：<code>.fmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px}</code>。原本頁尾的版權列搬到新版面最下方。</li>
+        <li><b>游標推開的粒子場（㊷）</b>：原站用 Three.js＋顯示卡運算（256×256 的資料貼圖存每顆粒子的位置、大小、速度，兩張來回換著算）。我們的重做版用一般 canvas 就夠：<code>pts=[]; for(y=0;y&lt;H;y+=gap)for(x=0;x&lt;W;x+=gap)pts.push({rx:x+rand()*gap*.8,ry:y+rand()*gap*.8,s:0})</code>（原站用 Poisson 抽點讓分布更均勻，密度 200 對應最小間距約 3～4）。每格：環心 <code>c+=(target-c)*0.02</code>（沒游標時 target 用 <code>sin(t*.66)*.2、sin(t*.75)*.1</code> 自己飄、係數 0.01）；環半徑 <code>R=.175+sin(t)*.03+cos(3t)*.02</code>；到環心距離 d，環帶亮度 <code>band=smoothstep(R-2w,R,d)-smoothstep(R,R+w,d)</code>，環內 <code>in=smoothstep(R+w2,R,d)*.4</code>；目標大小 <code>s=雜訊底+band²+in</code>，每格 <code>s+=(目標-s)*.2</code>；位置被推開 <code>p+=(p-c)*band^.75*.15</code>，再乘 .8 往回彈。畫法：圓角短棒，角度 <code>atan2(p.y-c.y,p.x-c.x)+雜訊*.5</code>（朝著環心指）；顏色三色用雜訊漸變，不要整片同色。環寬 .107、第二環寬 .05、推擠量 .15、像素比最多 2。</li>
+        <li><b>粒子變形成圖案（㊸）</b>：資料屬性 <code>data-textures='["a.png","b.png"]' data-density="100" data-camera-zoom="3.5"</code>；對外只露 3 個動作：<code>onHover()</code>、<code>onLeave()</code>、<code>setPointsTextureFromIndex(i)</code>。每張圖先縮到小畫布，亮度大於門檻的像素才取為座標；換圖時每顆粒子往新座標 ease 過去。建立時機：<code>requestIdleCallback</code>＋「最近 600 毫秒內沒互動、捲動停了 350 毫秒」才開始，多個粒子區塊依序延 <code>120×序號</code> 毫秒。</li>
+        <li><b>逐字打字＋會跟著跑的閃爍游標（㊹）</b>：把標題切成字（原站用 GSAP SplitText；自己寫可以用 <code>[...text].map(c=&gt;`&lt;span class="ch" style="opacity:0"&gt;${c}&lt;/span&gt;`)</code>，記得在外層留一份給讀屏軟體的隱藏文字）。先量位置：<code>pos=chars.map(e=&gt;({x:e.offsetLeft+e.offsetWidth+10,y:e.offsetTop}))</code>。打字：每 50 毫秒把第 i 個字 opacity 改 1，並 <code>cursor.style.setProperty('--cx',pos[i].x+'px')</code>、<code>--cy</code>。游標 CSS：<code>.cur{position:absolute;left:var(--cx);top:var(--cy);animation:blink 1s steps(1) infinite}</code>。視窗改大小：重量位置，若已打完就把游標移到最後一字。</li>
+        <li><b>圓形跟隨游標（㊺）</b>：只在 <code>matchMedia('(hover:hover) and (pointer:fine)').matches</code> 才啟用。區塊 <code>cursor:none</code>；圓圈 <code>position:absolute;transform:translate(-50%,-50%)</code>，進場 <code>scale 0→1，0.3 秒，back.out(1.7)</code>，離場 0.2 秒。跟隨：每次 mousemove 算出相對區塊的座標，用 0.35 秒的 ease-out 追過去（原站用 <code>gsap.quickTo</code>；原生寫法：<code>x+=(tx-x)*.18</code> 每格追）。捲動時重算座標；游標離開區塊超過 50 像素才收起來。</li>
+        <li><b>同頁連結平滑捲動（㊻）</b>：<code>document.addEventListener('click',e=&gt;{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a');if(!a||a.target&amp;&amp;a.target!=='_self'||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname.replace(/\/+$/,'')!==location.pathname.replace(/\/+$/,'')||!u.hash)return;const t=document.getElementById(decodeURIComponent(u.hash.slice(1)));if(!t)return;e.preventDefault();history.pushState(null,'',u.hash);go(t,true)})</code>。<code>go(t,smooth)</code>：<code>const off=Math.max(80,parseFloat(getComputedStyle(t).scrollMarginTop)||0);scrollTo({top:scrollY+t.getBoundingClientRect().top-off,behavior:smooth&amp;&amp;!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})</code>。載入有 # 時：<code>requestAnimationFrame(()=&gt;go(t,false));setTimeout(()=&gt;go(t,false),150)</code>；<code>hashchange</code>、<code>popstate</code> 也各呼叫一次。</li>
+        <li><b>重特效會自己休息（㊼）</b>：<code>new IntersectionObserver(es=&gt;es.forEach(e=&gt;{onScreen=e.isIntersecting;onScreen&amp;&amp;!document.hidden?start():stop()}),{rootMargin:'100px 0px'}).observe(box)</code>；<code>visibilitychange</code> 也同樣開關；選單或對話框打開時略過那一幀：<code>document.querySelector('[data-menu-open],dialog[open]')</code>。手機：<code>if((innerWidth&lt;=768||slow)&amp;&amp;(skip=(skip||0)+1)%2)return</code>（隔一幀）。使用者偏好：<code>matchMedia('(prefers-reduced-motion:reduce)').matches</code> 時粒子數 <code>Math.min(n,110)</code>。慢網路判斷：<code>navigator.connection&amp;&amp;(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType))</code>。</li>
         <li><b>段落導覽的另一種做法（補充 ⑲）</b>：不用算捲動位置，改用 <code>IntersectionObserver</code>（<code>rootMargin:'-20% 0px -65%'</code>、<code>threshold:[0,.2,.6]</code>）觀察每個段落，取「露出比例最大」的那一段把對應連結加 <code>is-active</code>、<code>aria-current="location"</code>；其餘移除。省去 scroll 監聽，頂部列導覽用這個比較省力。</li>
       </ul>
 
@@ -466,6 +486,7 @@ rea export-web-scripts W/capture.json W/scripts     # scripts 必須是不存在
         <li>2026-11-18 sweety.tw（主動反詐軟體官網，單檔 ES module＋CSS、無套件）與 slimweb.tw（Laravel＋Vue 電商平台首頁）：新增招式 ㉓ 翻牌計數器、㉔ 一鍵問 GPT 的問題按鈕、㉕ 第一次動手才載入重特效、㉖ 依瀏覽器語言自動換語系、㉗ 下載按鈕檢查過才亮；另補一種段落導覽做法（⑲）與一則心得。原站的圖片、文案、商標都不搬；slimweb 的登入與電商後台（需要登入）沒有拆。</li>
         <li>2026-11-20 ultralab.tw/icons（Ultra Lab 的 Motion Icons v0.3.1，純 SVG＋CSS、零依賴、MIT 授權）：新增招式 ㉘ 會動的小圖示（36 個、六類）；做法拆自頁面本身與公開的 css／svg 檔，圖示本身依 MIT 授權收進示範頁並附授權檔。</li>
         <li>2026-12-01 grant-direction.com.tw（嘉義市議員候選人官網，OpenCart 商店系統改成的內容站；特效都寫成 base64 文字檔、開頁時才解碼執行，REA 抓下 22 段內嵌程式＋7 個隱藏特效檔拆解）：新增招式 ㉙ 可以拖著轉的 3D 小島地圖、㉚ 晝夜循環、㉛「我是誰」找重點＋三步導覽、㉜ 插畫地圖小人走路、㉝ 蓋章護照＋撒彩帶、㉞ 每日一推、㉟ 影片點了才載入、㊱ 真實地圖足跡、㊲ 品牌色 QR code、㊳ 看時機才跳的邀請視窗、㊴ 找不到頁面變導覽頁、㊵ 長說明自動收合、㊶ 頁尾網站地圖自動長出。原站的候選人照片、政見內容、插畫、地標圖一律不搬，只學做法；示範頁全部用大樹自己的內容重做。原站已有、我們也有的（數字跳動、輪播、回到頂端）不重複收。</li>
+        <li>2026-12-10 antigravity.google（Google 的 AI 開發工具官網，Astro＋Three.js 粒子＋GSAP，REA 抓下 69 段程式拆解，重點讀 MainParticles、MorphingParticles、CustomCursor、TypedHeader、SmoothScroll 五份）：新增招式 ㊷ 游標推開的粒子場、㊸ 粒子變形成圖案、㊹ 逐字打字＋跟著跑的閃爍游標、㊺ 圓形跟隨游標、㊻ 同頁連結平滑捲動、㊼ 重特效會自己休息；示範頁用一般 canvas 自己重寫㊷（沒用顯示卡運算、沒用 GSAP）。原站的文字、圖片、商標、品牌一律不搬，只學做法。</li>
       </ul>
     </div>
   </details>
@@ -568,6 +589,63 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     requestAnimationFrame(step);
   });
 })();
+
+// ㊷ 游標推開的粒子場（canvas 重寫版；看不到就停＝㊼）
+(()=>{
+  const box=document.getElementById('pfBox'),cv=document.getElementById('pf'),ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,pts=[],t=0,cx=0,cy=0,tx=null,ty=null,on=false,raf=0,skip=0;
+  const ss=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
+  const nz=(x,y,z)=>(Math.sin(x*1.7+z)+Math.sin(y*2.3-z*1.3)+Math.sin((x+y)*1.1+z*.7))/3;
+  const C=[[255,207,90],[255,138,61],[255,241,201]];
+  const mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];
+  function build(){
+    const r=box.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+    W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    let gap=Math.max(10,Math.sqrt(W*H/(reduce||innerWidth<=768?110*9:2600)));
+    pts=[];for(let y=gap/2;y<H;y+=gap)for(let x=gap/2;x<W;x+=gap)pts.push({rx:x+(Math.random()-.5)*gap*.7,ry:y+(Math.random()-.5)*gap*.7,x:0,y:0,s:0,px:0,py:0});
+    pts.forEach(p=>{p.x=p.rx;p.y=p.ry});
+    cx=W/2;cy=H/2;
+  }
+  function frame(){
+    raf=on&&!document.hidden?requestAnimationFrame(frame):0;
+    if(innerWidth<=768&&(skip=(skip+1)%2))return;
+    t+=.016;
+    const ax=W/2+Math.sin(t*.66+94)*W*.2,ay=H/2+Math.sin(t*.75+21)*H*.1;
+    const gx=tx==null?ax:tx,gy=ty==null?ay:ty,k=tx==null?.01:.045;
+    cx+=(gx-cx)*k;cy+=(gy-cy)*k;
+    const m=Math.min(W,H),R=m*(.30+Math.sin(t)*.04+Math.cos(t*3)*.025),w=m*.16,w2=m*.07;
+    ctx.clearRect(0,0,W,H);ctx.lineCap='round';
+    for(const p of pts){
+      const dx=p.rx-cx,dy=p.ry-cy,d=Math.hypot(dx,dy)||1;
+      const band=Math.pow(Math.max(0,ss(R-2*w,R,d)-ss(R,R+w,d)),2),inn=ss(R+w2,R,d)*.4;
+      const base=Math.pow((nz(p.rx*.006,p.ry*.006,t*.5)+1.5)*.5,2)*.5;
+      const target=base+band*1.4+inn;
+      p.s+=(target-p.s)*.2;
+      const push=Math.pow(band,.75)*.18*m*.5;
+      p.px+=(dx/d*push-p.px)*.2;p.py+=(dy/d*push-p.py)*.2;
+      const x=p.rx+p.px,y=p.ry+p.py;
+      if(p.s<.12)continue;
+      const ang=Math.atan2(dy,dx)+nz(p.rx*.02,p.ry*.02,t*.85)*.5;
+      const n=(nz(p.rx*.004,p.ry*.004,t*.5)+1)*.5,pr=ss(0,.75,n*n);
+      const c=pr<.8?mix(C[0],C[1],pr/.8):mix(C[1],C[2],(pr-.8)/.2);
+      const len=Math.min(14,p.s*7),hx=Math.cos(ang)*len/2,hy=Math.sin(ang)*len/2;
+      ctx.strokeStyle='rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+Math.min(1,p.s*1.1)+')';
+      ctx.lineWidth=Math.max(1.2,len*.28);
+      ctx.beginPath();ctx.moveTo(x-hx,y-hy);ctx.lineTo(x+hx,y+hy);ctx.stroke();
+    }
+  }
+  function start(){if(!raf&&on&&!document.hidden)raf=requestAnimationFrame(frame)}
+  const setPos=e=>{const r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(reduce&&!raf){raf=requestAnimationFrame(()=>{raf=0;frame()})}};
+  cv.addEventListener('pointermove',setPos);cv.addEventListener('pointerdown',setPos);
+  cv.addEventListener('pointerleave',()=>{tx=ty=null});
+  new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;on?start():0}),{rootMargin:'100px 0px'}).observe(box);
+  document.addEventListener('visibilitychange',start);
+  addEventListener('resize',build,{passive:true});
+  build();
+  if(reduce){on=true;frame();on=false}
+})();
+
 </script>
 </body>
 </html>
