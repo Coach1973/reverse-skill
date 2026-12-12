@@ -159,6 +159,32 @@ footer .ver{margin-top:20px;color:#B9AC92;font-size:20px}
   .tbl td::before{content:attr(data-h);display:block;font-weight:700;color:#8A5A00}
 }
 @media (prefers-reduced-motion:reduce){.hot::after{animation:none}}
+/* 新招示範（㊽～51） */
+.new{margin-top:30px;background:#14110c;color:#F6EEDC;border-radius:var(--r);padding:28px;scroll-margin-top:20px}
+.new h3{font-family:var(--serif);font-size:32px;color:var(--sun-2)}
+.new>p{color:#D9CFB6;font-size:21px;margin-top:6px}
+.new-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:22px}
+.new .demo{border:2px solid #3a2f1c}
+.new .demo.wide{grid-column:1/-1}
+.new .demo .screen{height:340px}
+.new .demo.wide .screen{height:440px}
+.new canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.globe-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 34px var(--serif);letter-spacing:.2em;text-indent:.2em;color:#FFF1C9;text-shadow:0 0 18px rgba(255,184,28,.9),0 0 4px #14110c;pointer-events:none}
+.pulse-page{position:absolute;inset:0;overflow-y:auto;padding:18px 22px 90px;font-size:20px;color:#D9CFB6;overscroll-behavior:contain}
+.pulse-btn{position:absolute;right:18px;bottom:18px;width:64px;height:64px;justify-self:auto;border-radius:50%!important;padding:0!important;font-size:30px!important;animation:ring 2.2s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,184,28,.75)}70%{box-shadow:0 0 0 22px rgba(255,184,28,0)}100%{box-shadow:0 0 0 0 rgba(255,184,28,0)}}
+.pulse-tip{position:absolute;right:94px;bottom:30px;background:#fff;color:var(--ink);font:700 20px var(--sans);padding:6px 14px;border-radius:12px;opacity:0;transform:translateX(10px);transition:.35s;pointer-events:none}
+.pulse-tip.on{opacity:1;transform:none}
+.sk-list{position:absolute;inset:0;padding:22px;display:grid;gap:16px;align-content:start}
+.sk-row{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center}
+.sk-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 28px var(--sans);color:var(--night)}
+.sk-row b{display:block;font-size:22px;line-height:1.4}
+.sk-row span{display:block;font-size:20px;color:#D9CFB6;line-height:1.5}
+.sk-bar{height:20px;border-radius:8px;margin:8px 0}
+.sk-av.sk,.sk-bar{background:linear-gradient(100deg,#322a1b 30%,#6b5a35 50%,#322a1b 70%) 0 0/220% 100%;animation:shine 1.3s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-100% 0}}
+.cn{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border:2px solid currentColor;border-radius:50%;font:700 .72em var(--sans);vertical-align:middle;margin-right:2px}
+@media (prefers-reduced-motion:reduce){.pulse-btn,.sk-av.sk,.sk-bar{animation:none}}
 </style>
 </head>
 <body>
@@ -170,6 +196,7 @@ footer .ver{margin-top:20px;color:#B9AC92;font-size:20px}
     <h1>反向操作<span>技能書</span></h1>
     <p class="sub">拆解 → 看懂 → 換成你的產品重做</p>
     <p class="lede">看到別人網站有很震撼的特效、很好用的功能，丟網址進來，就能拆開來看它怎麼做的，再用同樣的手法，換成你的產品和服務重做一個。<b>只學做法，不搬人家的文字、圖片和品牌。</b></p>
+    <p style="margin-top:24px"><a href="#new" style="display:inline-block;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 24px">🆕 看最新 4 招現場示範 ↓</a></p>
     <div class="how">
       <div><b>1</b><h3>複製開工指令</h3><p>按下方「複製指令」按鈕</p></div>
       <div><b>2</b><h3>填上黃色欄位</h3><p>要拆的網址、你的產品、想學哪一招</p></div>
@@ -247,6 +274,33 @@ footer .ver{margin-top:20px;color:#B9AC92;font-size:20px}
   <p class="eyebrow">STEP 3 · 技法庫</p>
   <h2>已經拆出來的招式</h2>
   <p class="intro">每拆一個網站，就把學到的招式記在這裡。下次做你的產品時，直接說「我要用第幾招」。</p>
+  <div class="new" id="new">
+    <h3>🆕 剛拆到的 4 招，現場玩玩看</h3>
+    <p>拆自 weaveinx.com（只學做法，程式是我們自己重寫的）。這 4 招是原本 47 招裡沒有的。</p>
+    <div class="new-grid">
+      <div class="demo wide">
+        <div class="screen"><canvas id="globe" aria-label="會轉的光點地球示範"></canvas><div class="globe-mark">大樹</div></div>
+        <div class="cap"><h3>㊽ 光點地球（人脈遍全球）</h3><p>滑鼠左右移，轉得快慢會變；靠近光點，它會亮起來。</p></div>
+      </div>
+      <div class="demo wide">
+        <div class="screen"><canvas id="flowfx" aria-label="流光尾跡示範"></canvas><span class="pf-tip">把滑鼠（或手指）移進來攪一攪</span></div>
+        <div class="cap"><h3>㊾ 流光尾跡（像風在吹的光）</h3><p>幾百條光跟著看不見的風走，滑鼠到哪就捲起漩渦。</p></div>
+      </div>
+      <div class="demo">
+        <div class="screen">
+          <div class="pulse-page" id="pulsePage"><p>先把這個小框往下捲。</p><p>第一課：開口說話。</p><p>第二課：讓 AI 幫你做事。</p><p>第三課：做一個自己的網頁。</p><p>第四課：讓作品幫你介紹自己。</p><p>第五課：教會別人。</p><p>第六課：每天進步一點點。</p><p>到底了，按右下角發光的鈕。</p></div>
+          <span class="pulse-tip" id="pulseTip">按我回到最上面</span>
+          <button class="pulse-btn" id="pulseBtn" aria-label="回到最上面">↑</button>
+        </div>
+        <div class="cap"><h3>㊿ 呼吸光圈按鈕</h3><p>按鈕自己一圈一圈發光；第一次看到時，旁邊說明 3 秒就收起來。</p></div>
+      </div>
+      <div class="demo">
+        <div class="screen"><div class="sk-list" id="skList"></div></div>
+        <div class="cap"><h3><span class="cn">51</span> 載入閃光骨架</h3><button id="skBtn">再載入一次</button></div>
+      </div>
+    </div>
+  </div>
+
   <div class="techs">
     <article class="tech"><div class="ico">🎬</div><h3>① 捲軸控制影片</h3><p class="when">適合：產品開場、讓人一眼記住</p><p>開場區塊做成好幾個螢幕高，畫面固定在螢幕上。使用者往下捲，影片就跟著跳到對應的時間點，等於用手指在拉影片。文字的淡入淡出也跟著捲動進度走。</p><p class="nums">Roadster 用：<b>4</b> 個螢幕高、<b>8</b> 秒影片、每秒 <b>24</b> 格</p></article>
     <article class="tech"><div class="ico">🎞️</div><h3>② 影片每格都是完整畫面</h3><p class="when">搭配第 ① 招一定要做</p><p>一般影片只有少數幾格是完整畫面，往回拉會卡。捲軸用的影片要壓成「每一格都是完整畫面」，來回快速捲才會順。檔案會比較大，所以控制在 5～8 秒。</p><p class="nums">Roadster 開場：<b>192</b> 格全部完整、約 <b>4.4MB</b></p></article>
@@ -295,6 +349,10 @@ footer .ver{margin-top:20px;color:#B9AC92;font-size:20px}
     <article class="tech"><div class="ico">🎯</div><h3>㊺ 圓形跟隨游標（只在有滑鼠的裝置出現）</h3><p class="when">適合：作品展示區、影片區、想讓某一塊「有手感」</p><p>滑鼠進到指定區塊，原本的箭頭消失，換成一個圓圈慢半拍跟著走；進場時彈出來，離場縮回去。手機、平板（用手指的裝置）完全不啟用，不會多一顆莫名其妙的圓點。圓圈也會跟著頁面捲動一起修正位置，不會落在後面。</p><p class="nums">進場 <b>0.3</b> 秒彈出、跟隨延遲 <b>0.35</b> 秒、離開區塊 <b>50</b> 像素才收</p></article>
     <article class="tech"><div class="ico">🧭</div><h3>㊻ 同頁連結平滑捲到定位（自動扣掉固定表頭）</h3><p class="when">適合：單頁式網站、課程長頁、選單點下去要往下跳的頁面</p><p>點到「同一頁的 # 連結」就平滑捲過去，並且扣掉固定在最上面的選單高度，標題不會被蓋住。使用者在系統設定開了「減少動畫」就直接跳過去、不捲動；按住 Ctrl／Cmd 或另開分頁的連結不攔。從別人傳來的長網址（結尾有 #）進來，一載入就先跳到位置，再校正一次。</p><p class="nums">預設扣掉表頭 <b>80</b> 像素、載入後 <b>150</b> 毫秒再校正 <b>1</b> 次</p></article>
     <article class="tech"><div class="ico">🔋</div><h3>㊼ 重特效會自己休息（看不到就停、手機降規格）</h3><p class="when">適合：任何用了粒子、3D、影片背景的頁面（手機版最重要）</p><p>看不到就停：畫面外 100 像素以外、分頁被切走、選單或對話框打開時，動畫整個暫停。手機（寬度 768 以下）、慢網路、省流量模式，改成隔一幀才畫一次。使用者設了「減少動畫」，粒子數上限降到 110 顆。每一幀還會看自己花了多久，太久就讓出時間給別的工作。這一招比特效本身更值錢：沒有它，頁面在手機上會燙手、發熱、掉電。</p><p class="nums">看不到 <b>0</b> 成本、手機 <b>30</b> 張／秒、粒子上限 <b>110</b></p></article>
+    <article class="tech"><div class="ico">🌐</div><h3>㊽ 光點地球（拆自 weaveinx.com）</h3><p class="when">適合：首屏主視覺、全球華人／各地分會、人脈與串連類的主題</p><p>用畫布畫一顆由經緯線組成的球，表面撒光點，相近的兩點拉一條拱起來的弧線，弧線上有小光球一直跑，像訊息在各地之間傳。滑鼠左右決定轉多快、上下決定傾斜多少；靠近哪個光點，哪個就亮起來。正中間可以放自己的名稱或標誌。不需要任何 3D 套件。</p><p class="nums">光點 <b>34</b> 顆（手機 <b>20</b>）、手機只畫一張靜止圖、捲出畫面就停</p></article>
+    <article class="tech"><div class="ico">🌬️</div><h3>㊾ 流光尾跡（拆自 weaveinx.com）</h3><p class="when">適合：深色區塊的背景、AI／科技感的段落</p><p>幾百顆光點跟著一張看不見的「風向圖」走，每一格畫面只蓋上一層很淡的黑，舊的軌跡慢慢淡掉，就自然變成一條條流線。滑鼠靠近會捲起漩渦，離開後慢慢散掉。和 ⑦ 粒子波浪、㊷ 推開粒子不同：重點是「線」，不是「點」。</p><p class="nums">電腦約 <b>700</b> 條、手機 <b>250</b> 條且畫 <b>90</b> 格就定格</p></article>
+    <article class="tech"><div class="ico">🔔</div><h3>㊿ 呼吸光圈按鈕（拆自 weaveinx.com）</h3><p class="when">適合：回到上面、回活動首頁、加 LINE、我要報名這種「一定要讓人看到」的浮動鈕</p><p>按鈕外圈用陰影做出一圈一圈往外散開的光，像在呼吸，不用圖片也不用程式跑動畫。第一次出現時旁邊跳一句說明，3 秒後收掉，之後只留按鈕，不吵人。一頁只放一顆，放多了就沒有人看。</p><p class="nums">一圈 <b>2.2</b> 秒、說明停 <b>3</b> 秒、按鈕 <b>64</b> 像素</p></article>
+    <article class="tech"><div class="ico">💀</div><h3><span class="cn">51</span> 載入閃光骨架（拆自 weaveinx.com）</h3><p class="when">適合：名單、活動列表、留言這種要等資料回來的區塊</p><p>資料還沒回來時，先畫出和成品一樣大小的灰色條和圓圈，一道亮光由左掃到右。訪客知道「正在載入」，版面也不會在資料到的那一刻往下跳。等太久（例如 8 秒）就收掉骨架、改顯示說明，不要讓它永遠閃。和 ⑭ 圖片佔位色不同：這招是整列內容的佔位。</p><p class="nums">掃一次 <b>1.3</b> 秒、最多等 <b>8</b> 秒</p></article>
   </div>
 
   <h3 style="font-family:var(--serif);font-size:32px;margin-top:56px">動手試試看</h3>
@@ -426,6 +484,10 @@ rea export-web-scripts W/capture.json W/scripts     # scripts 必須是不存在
 
       <h3>技法庫實作重點</h3>
       <ul>
+        <li><b>光點地球（㊽）</b>：經緯線與節點都是單位球座標，每幀先繞 y 軸轉 spin、再繞 x 軸轉 tilt，投影 <code>p=1/(1-z*0.18)</code>；節點用黃金角均勻撒點，弧線用球面插值再乘 <code>1+0.165*sin(πt)</code> 拱起，背面降透明度。手機只畫靜止一張（原站實測手機連續畫會掉到每秒 19 格、輸入時畫面抖）。</li>
+        <li><b>流光尾跡（㊾）</b>：雜訊決定每個位置的角度，粒子沿角度走並有壽命；每幀 <code>fillRect</code> 低透明底色當尾跡，再用 <code>lighter</code> 疊畫短線段；指標半徑內加切線方向速度（漩渦）並乘阻尼 0.92。</li>
+        <li><b>呼吸光圈（㊿）</b>：<code>@keyframes</code> 把 <code>box-shadow:0 0 0 0</code> 擴到 <code>0 0 0 22px</code> 透明；減少動態時關掉。</li>
+        <li><b>骨架閃光（51）</b>：<code>linear-gradient</code> 底＋<code>background-size:220%</code>，動畫只移 <code>background-position</code>；骨架尺寸對齊成品。</li>
         <li><b>捲軸控制影片</b>：外層 <code>height:400vh</code>，內層 <code>position:sticky;top:0;height:100vh</code>。捲動時以 requestAnimationFrame 節流，算 <code>p=(scrollY-起點)/(外層高-視窗高)</code>，設 <code>video.currentTime=p*(duration-0.05)</code>，並把 p 寫進 CSS 變數 <code>--p</code> 控制淡入淡出與位移。</li>
         <li><b>數字跳動</b>：IntersectionObserver（threshold 0.35）觸發，1.2 秒，緩動 <code>1-(1-k)^3</code>；元素預設就顯示最終數字，觸發時才從 0 跳。</li>
         <li><b>亮點雷射</b>：亮點座標以照片百分比儲存，依 object-fit:cover 換算成框內像素；點擊時 2px 光線從亮點水平 scaleX 展開，說明卡（毛玻璃）放右側，放不下改左側。</li>
@@ -487,6 +549,7 @@ rea export-web-scripts W/capture.json W/scripts     # scripts 必須是不存在
         <li>2026-11-20 ultralab.tw/icons（Ultra Lab 的 Motion Icons v0.3.1，純 SVG＋CSS、零依賴、MIT 授權）：新增招式 ㉘ 會動的小圖示（36 個、六類）；做法拆自頁面本身與公開的 css／svg 檔，圖示本身依 MIT 授權收進示範頁並附授權檔。</li>
         <li>2026-12-01 grant-direction.com.tw（嘉義市議員候選人官網，OpenCart 商店系統改成的內容站；特效都寫成 base64 文字檔、開頁時才解碼執行，REA 抓下 22 段內嵌程式＋7 個隱藏特效檔拆解）：新增招式 ㉙ 可以拖著轉的 3D 小島地圖、㉚ 晝夜循環、㉛「我是誰」找重點＋三步導覽、㉜ 插畫地圖小人走路、㉝ 蓋章護照＋撒彩帶、㉞ 每日一推、㉟ 影片點了才載入、㊱ 真實地圖足跡、㊲ 品牌色 QR code、㊳ 看時機才跳的邀請視窗、㊴ 找不到頁面變導覽頁、㊵ 長說明自動收合、㊶ 頁尾網站地圖自動長出。原站的候選人照片、政見內容、插畫、地標圖一律不搬，只學做法；示範頁全部用大樹自己的內容重做。原站已有、我們也有的（數字跳動、輪播、回到頂端）不重複收。</li>
         <li>2026-12-10 antigravity.google（Google 的 AI 開發工具官網，Astro＋Three.js 粒子＋GSAP，REA 抓下 69 段程式拆解，重點讀 MainParticles、MorphingParticles、CustomCursor、TypedHeader、SmoothScroll 五份）：新增招式 ㊷ 游標推開的粒子場、㊸ 粒子變形成圖案、㊹ 逐字打字＋跟著跑的閃爍游標、㊺ 圓形跟隨游標、㊻ 同頁連結平滑捲動、㊼ 重特效會自己休息；示範頁用一般 canvas 自己重寫㊷（沒用顯示卡運算、沒用 GSAP）。原站的文字、圖片、商標、品牌一律不搬，只學做法。</li>
+        <li>2026-12-12 weaveinx.com（商務人脈平台，手寫 JS、無 3D 套件，REA 拆解首頁）：新增招式 ㊽ 光點地球、㊾ 流光尾跡、㊿ 呼吸光圈按鈕、51 載入閃光骨架，附現場示範。社群功能（按讚、無限層留言、分享帶推薦碼）需要後台，不在特效範圍、沒有收。</li>
       </ul>
     </div>
   </details>
@@ -646,6 +709,99 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce){on=true;frame();on=false}
 })();
 
+
+// ㊽㊾㊿51 新招示範（自己重寫；看不到就停）
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone=()=>innerWidth<760;
+  // 共用：畫布尺寸、只在看得到時跑
+  function stage(cv,build,draw,stillFrames){
+    const ctx=cv.getContext('2d');let raf=0,on=false,left=0;
+    const S={ctx,W:0,H:0,x:-9999,y:-9999};
+    const loop=now=>{raf=0;if(!on||document.hidden)return;draw(S,now);
+      if(reduce||phone()){if(--left<=0)return}raf=requestAnimationFrame(loop)};
+    const kick=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};
+    function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S.W=r.width;S.H=r.height;
+      cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);build(S);left=reduce?1:stillFrames;
+      if(reduce||phone())for(let i=0;i<left;i++)draw(S,i*16);kick()}
+    const move=e=>{const r=cv.getBoundingClientRect();S.x=e.clientX-r.left;S.y=e.clientY-r.top;if(phone()&&!reduce){left=60;kick()}};
+    cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',move);
+    cv.addEventListener('pointerleave',()=>{S.x=S.y=-9999});
+    new IntersectionObserver(es=>{on=es[0].isIntersecting;kick()}).observe(cv);
+    document.addEventListener('visibilitychange',kick);
+    let w=innerWidth,t;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(size,150)});
+    size();
+  }
+
+  // ㊽ 光點地球
+  const unit=(la,lo)=>{la*=Math.PI/180;lo*=Math.PI/180;return[Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)]};
+  const lines=[];
+  for(let lo=0;lo<360;lo+=20)lines.push(Array.from({length:61},(_,i)=>unit(-90+i*3,lo)));
+  for(let la=-60;la<=60;la+=20)lines.push(Array.from({length:91},(_,i)=>unit(la,i*4)));
+  let nodes=[],arcs=[],spin=0,tilt=-.34,last=0;
+  stage(document.getElementById('globe'),S=>{
+    const n=phone()?20:34;
+    nodes=Array.from({length:n},(_,i)=>{const y=1-i/(n-1)*2,r=Math.sqrt(1-y*y),a=i*2.39996;return{u:[Math.cos(a)*r,y,Math.sin(a)*r],hot:0,t:Math.random()}});
+    const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+    arcs=nodes.map((a,i)=>{const near=nodes.map((b,j)=>[j,dot(a.u,b.u)]).filter(v=>v[0]!==i).sort((p,q)=>q[1]-p[1]);
+      const b=nodes[near[i%3+1][0]],om=Math.acos(Math.max(-1,Math.min(1,dot(a.u,b.u))));
+      return{a,b,om,t:Math.random(),sp:.15+Math.random()*.25}});
+  },(S,now)=>{
+    const c=S.ctx,{W,H}=S,R=Math.min(W,H)*.38,dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    const inside=S.x>-999,mx=inside?S.x/W-.5:0,my=inside?S.y/H-.5:0;
+    spin+=(.18+mx*.9)*dt;tilt+=(-.34+my*.7-tilt)*.05;
+    const ca=Math.cos(spin),sa=Math.sin(spin),cb=Math.cos(tilt),sb=Math.sin(tilt);
+    const pr=u=>{const x=u[0]*ca+u[2]*sa,z=-u[0]*sa+u[2]*ca,y=u[1]*cb-z*sb,z2=u[1]*sb+z*cb,p=1/(1-z2*.18);return[W/2+x*R*p,H/2-y*R*p,z2]};
+    c.clearRect(0,0,W,H);c.lineWidth=1;
+    for(const l of lines){let prev=pr(l[0]);for(let i=1;i<l.length;i++){const q=pr(l[i]);
+      c.strokeStyle='rgba(255,184,28,'+(q[2]>0?.26:.07)+')';c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(q[0],q[1]);c.stroke();prev=q}}
+    const at=(A,t)=>{const s=Math.sin(A.om)||1,p=Math.sin((1-t)*A.om)/s,q=Math.sin(t*A.om)/s,k=1+.17*Math.sin(Math.PI*t);
+      return pr([0,1,2].map(i=>(A.a.u[i]*p+A.b.u[i]*q)*k))};
+    for(const A of arcs){const z=(at(A,.5)[2]+1)/2,hot=Math.max(A.a.hot,A.b.hot);
+      c.strokeStyle='rgba(242,113,28,'+Math.min(1,.1+z*.55+hot*.4)+')';c.lineWidth=1.3+hot*1.5;c.beginPath();
+      for(let i=0;i<=24;i++){const q=at(A,i/24);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.stroke();
+      A.t=(A.t+A.sp*dt)%1;const q=at(A,A.t);c.fillStyle='rgba(255,241,201,'+(.15+(q[2]+1)*.42)+')';c.beginPath();c.arc(q[0],q[1],2.6,0,7);c.fill()}
+    for(const n of nodes){const q=pr(n.u),d=Math.hypot(q[0]-S.x,q[1]-S.y),want=d<120?1-d/120:0;n.hot+=(want-n.hot)*.15;
+      const a=.2+(q[2]+1)*.4,r=(2+q[2])*1.2+n.hot*5;
+      c.fillStyle='rgba(255,214,92,'+(a*.22+n.hot*.3)+')';c.beginPath();c.arc(q[0],q[1],r*3,0,7);c.fill();
+      c.fillStyle='rgba(255,241,201,'+Math.min(1,a+n.hot)+')';c.beginPath();c.arc(q[0],q[1],Math.max(1,r),0,7);c.fill()}
+  },1);
+
+  // ㊾ 流光尾跡
+  let ps=[],T=0;
+  const born=(S,p)=>{p.x=Math.random()*S.W;p.y=Math.random()*S.H;p.vx=p.vy=0;p.life=90+Math.random()*220;return p};
+  stage(document.getElementById('flowfx'),S=>{ps=Array.from({length:phone()?250:700},()=>born(S,{}));S.ctx.fillStyle='#0d0b07';S.ctx.fillRect(0,0,S.W,S.H)},S=>{
+    const c=S.ctx;T+=.0026;
+    c.globalCompositeOperation='source-over';c.fillStyle='rgba(13,11,7,.045)';c.fillRect(0,0,S.W,S.H);
+    c.globalCompositeOperation='lighter';c.lineCap='round';c.lineWidth=1.4;
+    for(const p of ps){
+      const a=(Math.sin(p.x*.0062+T)+Math.sin(p.y*.0081-T*1.4)+Math.sin((p.x+p.y)*.0037+T*.6))*1.5;
+      const dx=p.x-S.x,dy=p.y-S.y,d=Math.hypot(dx,dy)||1;
+      if(d<170){const f=(1-d/170)**2*1.6;p.vx+=(-dy/d+dx/d*.2)*f;p.vy+=(dx/d+dy/d*.2)*f}
+      const nx=p.x+Math.cos(a)*1.7+p.vx,ny=p.y+Math.sin(a)*1.7+p.vy;p.vx*=.92;p.vy*=.92;
+      const h=28+((p.x/S.W)*30);
+      c.strokeStyle='hsla('+h+',95%,62%,.5)';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(nx,ny);c.stroke();
+      p.x=nx;p.y=ny;if(--p.life<0||nx<-30||nx>S.W+30||ny<-30||ny>S.H+30)born(S,p)}
+    c.globalCompositeOperation='source-over';
+  },90);
+
+  // ㊿ 呼吸光圈按鈕
+  const page=document.getElementById('pulsePage'),tip=document.getElementById('pulseTip'),btn=document.getElementById('pulseBtn');
+  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),3000)},{threshold:.9}).observe(btn);
+  btn.addEventListener('click',()=>page.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+  // 51 載入閃光骨架
+  const list=document.getElementById('skList'),sb=document.getElementById('skBtn');let timer=0;
+  const people=[['講','王老師','AI 工具入門・台南','#FFD65C'],['會','林會長','社團經營・高雄','#F2945C'],['店','陳老闆','在地小店・嘉義','#9FD3A8']];
+  const row=(a,b)=>'<div class="sk-row">'+a+'<div>'+b+'</div></div>';
+  function load(){clearTimeout(timer);
+    list.setAttribute('aria-busy','true');
+    list.innerHTML=people.map(()=>row('<div class="sk-av sk"></div>','<div class="sk-bar" style="width:45%"></div><div class="sk-bar" style="width:80%"></div>')).join('');
+    timer=setTimeout(()=>{list.removeAttribute('aria-busy');list.innerHTML=people.map(p=>row('<div class="sk-av" style="background:'+p[3]+'">'+p[0]+'</div>','<b>'+p[1]+'</b><span>'+p[2]+'</span>')).join('')},2600)}
+  sb.addEventListener('click',load);
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();load()}},{threshold:.3}).observe(list);
+  load();
+})();
 </script>
 </body>
 </html>
